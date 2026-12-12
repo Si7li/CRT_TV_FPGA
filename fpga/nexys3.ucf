@@ -1,0 +1,70 @@
+## Contraintes de broches et de timing pour TOP_NEXYS3 sur Digilent Nexys 3.
+## Broches d'apres le Nexys3_Master.ucf de Digilent (horloge, LEDs et
+## afficheur identiques au nexys3.ucf du projet VHDL_Neural_Network).
+
+## Horloge 100 MHz
+NET "clk" LOC = "V10" | IOSTANDARD = "LVCMOS33";   # GCLK
+NET "clk" TNM_NET = "sys_clk_pin";
+TIMESPEC "TS_sys_clk_pin" = PERIOD "sys_clk_pin" 100 MHz HIGH 50%;
+## (l'horloge pixel 25 MHz du DCM est contrainte automatiquement par ISE)
+
+## Interrupteurs (seuls SW0..SW2 sont utilises)
+NET "sw<0>" LOC = "T10" | IOSTANDARD = "LVCMOS33";
+NET "sw<1>" LOC = "T9"  | IOSTANDARD = "LVCMOS33";
+NET "sw<2>" LOC = "V9"  | IOSTANDARD = "LVCMOS33";
+NET "sw<3>" LOC = "M8"  | IOSTANDARD = "LVCMOS33";
+NET "sw<4>" LOC = "N8"  | IOSTANDARD = "LVCMOS33";
+NET "sw<5>" LOC = "U8"  | IOSTANDARD = "LVCMOS33";
+NET "sw<6>" LOC = "V8"  | IOSTANDARD = "LVCMOS33";
+NET "sw<7>" LOC = "T5"  | IOSTANDARD = "LVCMOS33";
+
+## Boutons : centre = reset, autres = reglage du seuil de contour
+NET "btns" LOC = "B8" | IOSTANDARD = "LVCMOS33";   # centre
+NET "btnu" LOC = "A8" | IOSTANDARD = "LVCMOS33";   # haut   : seuil + 8
+NET "btnl" LOC = "C4" | IOSTANDARD = "LVCMOS33";   # gauche : seuil - 1
+NET "btnd" LOC = "C9" | IOSTANDARD = "LVCMOS33";   # bas    : seuil - 8
+NET "btnr" LOC = "D9" | IOSTANDARD = "LVCMOS33";   # droite : seuil + 1
+
+## LEDs
+NET "led<0>" LOC = "U16" | IOSTANDARD = "LVCMOS33";
+NET "led<1>" LOC = "V16" | IOSTANDARD = "LVCMOS33";
+NET "led<2>" LOC = "U15" | IOSTANDARD = "LVCMOS33";
+NET "led<3>" LOC = "V15" | IOSTANDARD = "LVCMOS33";
+NET "led<4>" LOC = "M11" | IOSTANDARD = "LVCMOS33";
+NET "led<5>" LOC = "N11" | IOSTANDARD = "LVCMOS33";
+NET "led<6>" LOC = "R11" | IOSTANDARD = "LVCMOS33";
+NET "led<7>" LOC = "T11" | IOSTANDARD = "LVCMOS33";
+
+## Afficheur 7 segments : seg(0..6) = a..g, actifs bas
+NET "seg<0>" LOC = "T17" | IOSTANDARD = "LVCMOS33";   # CA
+NET "seg<1>" LOC = "T18" | IOSTANDARD = "LVCMOS33";   # CB
+NET "seg<2>" LOC = "U17" | IOSTANDARD = "LVCMOS33";   # CC
+NET "seg<3>" LOC = "U18" | IOSTANDARD = "LVCMOS33";   # CD
+NET "seg<4>" LOC = "M14" | IOSTANDARD = "LVCMOS33";   # CE
+NET "seg<5>" LOC = "N14" | IOSTANDARD = "LVCMOS33";   # CF
+NET "seg<6>" LOC = "L14" | IOSTANDARD = "LVCMOS33";   # CG
+NET "dp"     LOC = "M13" | IOSTANDARD = "LVCMOS33";
+NET "an<0>"  LOC = "N16" | IOSTANDARD = "LVCMOS33";   # chiffre de droite
+NET "an<1>"  LOC = "N15" | IOSTANDARD = "LVCMOS33";
+NET "an<2>"  LOC = "P18" | IOSTANDARD = "LVCMOS33";
+NET "an<3>"  LOC = "P17" | IOSTANDARD = "LVCMOS33";
+
+## Port VGA (3 bits rouge, 3 bits vert, 2 bits bleu)
+NET "vgaRed<0>"   LOC = "U7" | IOSTANDARD = "LVCMOS33";
+NET "vgaRed<1>"   LOC = "V7" | IOSTANDARD = "LVCMOS33";
+NET "vgaRed<2>"   LOC = "N7" | IOSTANDARD = "LVCMOS33";
+NET "vgaGreen<0>" LOC = "P8" | IOSTANDARD = "LVCMOS33";
+NET "vgaGreen<1>" LOC = "T6" | IOSTANDARD = "LVCMOS33";
+NET "vgaGreen<2>" LOC = "V6" | IOSTANDARD = "LVCMOS33";
+NET "vgaBlue<1>"  LOC = "R7" | IOSTANDARD = "LVCMOS33";
+NET "vgaBlue<2>"  LOC = "T7" | IOSTANDARD = "LVCMOS33";
+NET "Hsync"       LOC = "N6" | IOSTANDARD = "LVCMOS33";
+NET "Vsync"       LOC = "P7" | IOSTANDARD = "LVCMOS33";
+
+## Pmod JA : sorties oscilloscope JA1..JA5, entree hsync externe JA8
+NET "JA_out<0>" LOC = "T12" | IOSTANDARD = "LVCMOS33";   # JA1 reference PLL
+NET "JA_out<1>" LOC = "V12" | IOSTANDARD = "LVCMOS33";   # JA2 tick PLL
+NET "JA_out<2>" LOC = "N10" | IOSTANDARD = "LVCMOS33";   # JA3 carre VCO
+NET "JA_out<3>" LOC = "P11" | IOSTANDARD = "LVCMOS33";   # JA4 sortie XOR
+NET "JA_out<4>" LOC = "M10" | IOSTANDARD = "LVCMOS33";   # JA7 reference 50 %
+NET "JA_in"     LOC = "V11" | IOSTANDARD = "LVCMOS33" | PULLUP;   # JA10 hsync externe (3.3 V max !)

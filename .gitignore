@@ -1,0 +1,24 @@
+# ModelSim : bibliotheque compilee, logs, formes d'onde
+sim/work/
+sim/transcript
+sim/*.wlf
+sim/wlft*
+sim/*_log.txt
+sim/*.cr.mti
+
+# ISE : tout le dossier de build sauf les scripts, le projet et le bitstream final
+fpga/ise/*
+!fpga/ise/create_project.tcl
+!fpga/ise/build.tcl
+!fpga/ise/TV_VGA_nexys3.xise
+!fpga/ise/TOP_NEXYS3.bit
+
+# Divers
+*.bak
+*.log
+__pycache__/
+
+# Videos brutes (trop lourdes pour GitHub, la demo est dans docs/demo.gif)
+*.MOV
+*.mov
+*.mp4
