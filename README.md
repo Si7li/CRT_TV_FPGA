@@ -1,4 +1,4 @@
-# TV_FPGA : traitement video TV / VGA en VHDL sur Nexys 3
+# CRT_TV_FPGA : traitement video TV / VGA en VHDL sur Nexys 3
 
 Blocs de traitement d'un signal video (PLL de ligne, matricage, conversion
 noir et blanc, detection de defauts de synchro, detection du burst couleur,
